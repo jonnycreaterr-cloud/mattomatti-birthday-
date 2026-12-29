@@ -47,6 +47,25 @@
     @keyframes sway{50%{transform:rotate(9deg)}}@keyframes drift{50%{transform:translateY(-13px) rotate(8deg)}}@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:0}}
     @media(min-width:600px){.note{padding:38px 42px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.photo:nth-child(3){grid-column:auto;aspect-ratio:4/5}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important}}
+  @media screen and (max-width: 600px) {
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 12px;
+    box-sizing: border-box;
+  }
+
+  .gallery .photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    display: block;
+  }
+}
   </style>
 </head>
 <body>
