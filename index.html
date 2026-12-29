@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff0f5" />
+  <meta name="description" content="A little birthday surprise made with love for Mattomatii." />
+  <title>For Mattomatii 🌻</title>
+  <style>
+    :root{--pink:#f7c6d8;--rose:#d96f98;--ink:#593b4a;--cream:#fffaf7;--gold:#e9b95f}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:linear-gradient(145deg,#fff7f8,#fff0f5 48%,#fff9ed);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+    button{font:inherit}
+    .screen{min-height:100svh;display:grid;place-items:center;padding:28px 18px;position:relative;overflow:hidden}
+    .intro-card{width:min(100%,520px);text-align:center;padding:42px 25px 38px;background:rgba(255,255,255,.76);border:1px solid rgba(217,111,152,.2);border-radius:30px;box-shadow:0 18px 55px rgba(154,87,116,.12);position:relative;z-index:1}
+    .eyebrow{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.23em;text-transform:uppercase;color:#b46b87}
+    h1{font-size:clamp(42px,11vw,68px);font-weight:normal;line-height:1.02;margin:17px 0 12px;color:#a94e76}
+    .sub{font-size:17px;line-height:1.6;margin:0 auto 27px;max-width:340px;color:#806071}
+    .sunflower{font-size:42px;display:block;margin-bottom:8px;animation:sway 3s ease-in-out infinite;transform-origin:bottom center}
+    .btn{border:0;border-radius:999px;padding:14px 24px;background:#c96891;color:white;box-shadow:0 8px 20px rgba(201,104,145,.25);cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .btn:active{transform:scale(.97)}
+    .tiny{font:12px system-ui,sans-serif;color:#a27b8d;margin-top:17px}
+    .float{position:absolute;opacity:.45;pointer-events:none;animation:drift 7s ease-in-out infinite}
+    .float:nth-child(1){top:9%;left:8%;font-size:27px}.float:nth-child(2){right:8%;top:17%;font-size:22px;animation-delay:1s}.float:nth-child(3){bottom:13%;left:10%;font-size:24px;animation-delay:2s}.float:nth-child(4){right:11%;bottom:9%;font-size:28px;animation-delay:3s}
+    .content{display:none;padding:55px 17px 70px;max-width:760px;margin:auto}
+    .content.show{display:block;animation:appear .8s ease both}
+    .section{text-align:center;margin:0 auto 30px}
+    .section h2{font-size:clamp(30px,8vw,45px);font-weight:normal;color:#a94e76;margin:8px 0 10px}
+    .section p{font:14px/1.7 system-ui,sans-serif;color:#927283;margin:0}
+    .note{background:rgba(255,255,255,.83);border:1px solid #f2dce5;border-radius:25px;padding:28px 23px;box-shadow:0 14px 40px rgba(154,87,116,.09);max-width:620px;margin:0 auto 38px}
+    .note .dear{font-size:23px;color:#ad5a7e;margin:0 0 18px}
+    .note p{font-size:17px;line-height:1.8;margin:0 0 15px;color:#674b59}
+    .note .sign{color:#ad5a7e;font-style:italic;margin:20px 0 0}
+    .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px auto 42px;max-width:620px}
+    .photo{aspect-ratio:4/5;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#f8dce6,#fff1d8);border:5px solid #fff;box-shadow:0 7px 22px rgba(125,77,96,.12);position:relative}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .photo.placeholder{display:grid;place-items:center;text-align:center;padding:12px;color:#a96d85;font:13px/1.5 system-ui,sans-serif}
+    .photo.placeholder span{font-size:30px;display:block;margin-bottom:8px}
+    .photo:nth-child(3){grid-column:1/-1;aspect-ratio:16/9}
+    .last{padding:30px 20px;text-align:center;border-radius:25px;background:#fff8f1;border:1px solid #f1dfc7;max-width:620px;margin:auto}
+    .last h2{font-size:30px;font-weight:normal;color:#a94e76;margin:0 0 12px}
+    .last p{font-size:18px;line-height:1.6;margin:0;color:#795767}
+    .footer{text-align:center;font:12px system-ui,sans-serif;color:#b08b9b;margin:28px 0 0}
+    .music{position:fixed;right:14px;bottom:14px;z-index:5;border:1px solid #f0d2df;background:rgba(255,255,255,.92);color:#a94e76;border-radius:999px;padding:11px 15px;box-shadow:0 5px 18px #9b6a7a22;cursor:pointer;font:13px system-ui,sans-serif}
+    .confetti{position:fixed;top:-15px;z-index:9;pointer-events:none;animation:fall linear forwards}
+    @keyframes sway{50%{transform:rotate(9deg)}}@keyframes drift{50%{transform:translateY(-13px) rotate(8deg)}}@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:0}}
+    @media(min-width:600px){.note{padding:38px 42px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.photo:nth-child(3){grid-column:auto;aspect-ratio:4/5}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="screen" id="welcome" aria-label="Birthday surprise welcome">
+      <span class="float">♡</span><span class="float">✿</span><span class="float">♡</span><span class="float">✧</span>
+      <div class="intro-card">
+        <span class="sunflower">🌻</span>
+        <div class="eyebrow">A tiny little surprise, made just for you</div>
+        <h1>Hey,<br>Mattomatii!</h1>
+        <p class="sub">Someone as lovely as you deserves a little extra happiness today. Ready for your surprise?</p>
+        <button class="btn" id="openBtn">Open your surprise ♡</button>
+        <div class="tiny">made with lots of love ✨</div>
+      </div>
+    </section>
+
+    <section class="content" id="surprise">
+      <header class="section">
+        <div class="eyebrow">today is all about you</div>
+        <h2>Happy Birthday! 🌷</h2>
+        <p>To my favourite Mattomatiii 🌻</p>
+      </header>
+
+      <article class="note">
+        <p class="dear">Hey Mattomatii 🌻❤️</p>
+        <p>I just want you to know how special you are to me. Thank you for always standing beside me, understanding me and being someone with whom I can share everything without hesitation.</p>
+        <p>You’re genuinely one of the kindest and most beautiful people I’ve ever known. I wish to see you grow, achieve your dreams and become everything you’ve ever wanted to be.</p>
+        <p>Never stop smiling, never doubt yourself and never stop being the amazing person you are.</p>
+        <p>I’m genuinely lucky to have you in my life.</p>
+        <p><strong>Happy Birthday, Mattomatii! ❤️🌻</strong></p>
+        <p class="sign">Always cheering for you!</p>
+      </article>
+
+      <div class="gallery" aria-label="Photo memories">
+        <div class="photo placeholder"><div><span>🌸</span>Add photo 1<br><small>assets/photo1.jpg</small></div></div>
+        <div class="photo placeholder"><div><span>💗</span>Add photo 2<br><small>assets/photo2.jpg</small></div></div>
+        <div class="photo placeholder"><div><span>🌻</span>Add photo 3<br><small>assets/photo3.jpg</small></div></div>
+      </div>
+
+      <section class="last">
+        <h2>One last thing…</h2>
+        <p>Never stop growing, Mattomatii. 🌻<br>I’ll always be happy to see you winning in life. ❤️</p>
+      </section>
+      <p class="footer">A little page, for a very special person ♡</p>
+    </section>
+  </main>
+
+  <audio id="birthdayMusic" preload="none" loop>
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music" id="musicBtn" hidden aria-label="Toggle background music">♫ Play music</button>
+  <script>
+    const openBtn=document.getElementById('openBtn');
+    const welcome=document.getElementById('welcome');
+    const surprise=document.getElementById('surprise');
+    const audio=document.getElementById('birthdayMusic');
+    const musicBtn=document.getElementById('musicBtn');
+    let musicReady=false;
+    openBtn.addEventListener('click',async()=>{
+      welcome.style.display='none';
+      surprise.classList.add('show');
+      musicBtn.hidden=false;
+      confetti();
+      try{await audio.play();musicReady=true;musicBtn.textContent='♫ Pause music';}
+      catch{musicBtn.textContent='♫ Play music';}
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    musicBtn.addEventListener('click',async()=>{
+      if(audio.paused){try{await audio.play();musicBtn.textContent='♫ Pause music';}catch{musicBtn.textContent='♫ Music unavailable';}}
+      else{audio.pause();musicBtn.textContent='♫ Play music';}
+    });
+    function confetti(){
+      const pieces=['🌸','💗','✨','🌻','♡'];
+      for(let i=0;i<34;i++){
+        const el=document.createElement('span');el.className='confetti';el.textContent=pieces[Math.floor(Math.random()*pieces.length)];
+        el.style.left=Math.random()*100+'vw';el.style.fontSize=(12+Math.random()*16)+'px';el.style.animationDuration=(3+Math.random()*3)+'s';
+        document.body.appendChild(el);setTimeout(()=>el.remove(),6500);
+      }
+    }
+  </script>
+</body>
+</html>
